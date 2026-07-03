@@ -67,11 +67,11 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: 142 71% 45%;  /* Un verde esmeralda */
-  --chart-2: 217 91% 60%;  /* Un azul brillante */
-  --chart-3: 25 95% 53%; /* Un naranja */
-  --chart-4: 37.7 92.1% 50.2%;  /* Ámbar */
-  --chart-5: 335.5 78% 56.5%;   /* Rosa */
+    --chart-1: oklch(0.72 0.11 220); /* Azul principal */
+    --chart-2: oklch(0.66 0.08 210); /* Azul medio */
+    --chart-3: oklch(0.78 0.06 195); /* Azul claro */
+    --chart-4: oklch(0.74 0.18 350); /* Rosa de la marca */
+    --chart-5: oklch(0.58 0.12 250); /* Azul violáceo */
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);

@@ -18,37 +18,38 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart"
 
-export const description = "A bar chart with a custom label"
 
-const chartData = [
-  { month: "January", desktop: 186, mobile: 80 },
-  { month: "February", desktop: 305, mobile: 200 },
-  { month: "March", desktop: 237, mobile: 120 },
-  { month: "April", desktop: 73, mobile: 190 },
-  { month: "May", desktop: 209, mobile: 130 },
-  { month: "June", desktop: 214, mobile: 140 },
-]
 
-const chartConfig = {
-  desktop: {
-    label: "Desktop",
-    color: "var(--chart-2)",
-  },
-  mobile: {
-    label: "Mobile",
-    color: "var(--chart-2)",
-  },
-  label: {
-    color: "var(--background)",
-  },
-} satisfies ChartConfig
+export function ChartBar({devicesFecha}: {devicesFecha: {fecha_asignacion: string}[]}) {
+  const meses = [
+  "Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic",]
 
-export function ChartBarLabelCustom() {
+const conteo = Array(12).fill(0)
+
+devicesFecha?.forEach((device) => {
+  if (!device.fecha_asignacion) return
+
+  const mes = new Date(device.fecha_asignacion).getMonth()
+
+  conteo[mes]++
+})
+const chartData = meses.map((mes, index) => ({
+  month: mes,
+  dispositivos: conteo[index],
+  fill: `var(--chart-${(index % 5) + 1})`,
+}))
+ const chartConfig: ChartConfig = {}
+ chartData.forEach((item, index) => {
+    chartConfig[item.month] = {
+      label: item.month,
+      color: `var(--chart-${(index % 5) + 1})`,
+    }
+  })
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Bar Chart - Custom Label</CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
+        <CardTitle>Dispositivos Asignados</CardTitle>
+        <CardDescription>2026</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig}>
@@ -70,12 +71,12 @@ export function ChartBarLabelCustom() {
               tickFormatter={(value) => value.slice(0, 3)}
               hide
             />
-            <XAxis dataKey="desktop" type="number" hide />
+            <XAxis dataKey="dispositivos" type="number" hide />
             <ChartTooltip
               cursor={false}
               content={<ChartTooltipContent indicator="line" />}
             />
-            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4}>
+            <Bar dataKey="dispositivos" fill="fill" radius={4}>
               <LabelList
                 dataKey="month"
                 position="insideLeft"
@@ -84,7 +85,7 @@ export function ChartBarLabelCustom() {
                 fontSize={12}
               />
               <LabelList
-                dataKey="desktop"
+                dataKey="dispositivos"
                 position="right"
                 offset={8}
                 className="fill-foreground"
@@ -96,10 +97,10 @@ export function ChartBarLabelCustom() {
       </CardContent>
       <CardFooter className="flex-col items-start gap-2 text-sm">
         <div className="flex gap-2 leading-none font-medium">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
+          Cada vez un Dispositivo mas <TrendingUp className="h-4 w-4" />
         </div>
         <div className="leading-none text-muted-foreground">
-          Showing total visitors for the last 6 months
+          Mostrando los ultimos 6 meses
         </div>
       </CardFooter>
     </Card>
