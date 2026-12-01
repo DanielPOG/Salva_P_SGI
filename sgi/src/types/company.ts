@@ -1,4 +1,5 @@
-import { Location } from "./location";
+import { LocationRow } from "./location";
+
 export interface Company{
     id: string;
     nombre: string;
@@ -7,5 +8,5 @@ export interface Company{
 }
 
 export type CompanyWithLocations = Company & {
-  locations: Location[];
+  locations: LocationRow[];
 };

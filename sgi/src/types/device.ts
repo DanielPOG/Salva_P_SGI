@@ -3,7 +3,7 @@ export interface Device {
   id: string;
   serial: string;
   location_id: string;
-  fecha_asignacion: Date;
+  fecha_asignacion: string | null;
   descripcion?: string;
 }
 

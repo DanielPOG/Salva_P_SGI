@@ -6,9 +6,12 @@ export interface Location{
     ciudad: string;
     direccion: string;
     estado: boolean;
-    company_id: string;
 }
 
-export type LocationWithCompany = Location & {
-  companies: Pick<Company, 'nombre'>
+export interface LocationRow extends Location {
+  company_id: number;
+}
+
+export type LocationWithCompany = LocationRow & {
+  companies: Company[]
 }
