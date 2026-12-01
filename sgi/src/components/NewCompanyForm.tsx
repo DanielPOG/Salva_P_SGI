@@ -3,10 +3,9 @@
 import { useActionState } from 'react'
 import { createCompany, updateCompany } from '@/app/actions'
 import { useEffect } from 'react'
+import type { ActionState } from '@/types/action-state'
 
-
-type CompanyActionResponse = Awaited<ReturnType<typeof createCompany>> | Awaited<ReturnType<typeof updateCompany>>
-const initialState = {} as CompanyActionResponse
+const initialState: ActionState = {}
 type FormMode= "create" | "update"
 interface NewCompanyFormProps {
   mode: FormMode
@@ -19,7 +18,7 @@ interface NewCompanyFormProps {
 }
 
 export function NewCompanyForm({ onSuccess, mode, initialData }: NewCompanyFormProps) {
-  const handleFormAction = async (prevState: any, formData: FormData)=>{
+  const handleFormAction = async (prevState: ActionState, formData: FormData): Promise<ActionState> =>{
     if (mode === "create") {
       return await createCompany(prevState, formData)
     } else {
@@ -29,7 +28,6 @@ export function NewCompanyForm({ onSuccess, mode, initialData }: NewCompanyFormP
   }
   const [state, formAction, pending] = useActionState(handleFormAction, initialState)
   const isEditMode = mode === 'update'
-  const showNitError = mode === 'create' && state && 'errors' in state
 
   useEffect(() => {
     if (state && 'success' in state && state.success) {
@@ -45,10 +43,8 @@ export function NewCompanyForm({ onSuccess, mode, initialData }: NewCompanyFormP
           <input defaultValue={initialData?.nombre} name="nombre" type="text" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
               focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
           
-          {state && 'errors' in state && state.errors?.properties?.nombre?.errors && (
-            <p className="text-red-500 text-sm mt-1">
-              {state.errors.properties.nombre.errors[0]}
-            </p>
+          {state.errors?.properties?.nombre?.errors?.[0] && (
+            <p className="text-red-500 text-sm mt-1">{state.errors.properties.nombre.errors[0]}</p>
           )}
         </div>
 
@@ -67,9 +63,9 @@ export function NewCompanyForm({ onSuccess, mode, initialData }: NewCompanyFormP
               <input defaultValue={initialData?.NIT} name="NIT" type="number" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
                   focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
               
-                {showNitError && state?.errors?.properties && 'NIT' in state.errors.properties && (
+                {mode === 'create' && state.errors?.properties?.NIT?.errors?.[0] && (
                   <p className="text-red-500 text-sm mt-1">
-                    {(state.errors.properties as any)['NIT']?.errors?.[0]}
+                    {state.errors.properties.NIT.errors[0]}
                   </p>
                 )}
             </>

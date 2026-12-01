@@ -2,11 +2,11 @@
 import {useEffect, useState} from "react"
 import Swal from "sweetalert2"
 import {deleteLocation} from "@/app/actions"
-import type { LocationWithCompany } from '@/types'
 import { useRouter } from "next/navigation"
 import { SearchInput } from "./table/SearchInput"
+import { LocationDTO } from "@/lib/dto/location"
 
-export  function LocationsTable({locations}: {locations: LocationWithCompany[]} ) {
+export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
     const [search, setSearch] = useState('')
     const router = useRouter()
     const [debouncedSearch, setDebouncedSearch] = useState('')
@@ -19,8 +19,8 @@ export  function LocationsTable({locations}: {locations: LocationWithCompany[]} 
         }
       }, [search])
     const filtered = locations.filter((loc) =>
-        loc.nombre_sede.toLowerCase().includes(debouncedSearch.toLowerCase())
-      )
+        loc.nombreSede.toLowerCase().includes(debouncedSearch.toLowerCase())
+    )
     const handleDelete = async (e: React.SyntheticEvent<HTMLFormElement, SubmitEvent>, id: string) => {
        e.preventDefault()
                Swal.fire({
@@ -38,13 +38,10 @@ export  function LocationsTable({locations}: {locations: LocationWithCompany[]} 
             },
             buttonsStyling: false
         }).then(async (result) => {
-            // Si el usuario confirma en la alerta visual...
             if (result.isConfirmed) {
                 try {
-                    // Ejecutamos tu Server Action pasando el ID directamente
                     await deleteLocation(id)
                     router.refresh()
-                    // Alerta opcional de éxito
                     Swal.fire({
                         title: '¡Eliminado!',
                         text: 'La sede ha sido eliminada correctamente.',
@@ -54,6 +51,7 @@ export  function LocationsTable({locations}: {locations: LocationWithCompany[]} 
                     })
                 } catch (error) {
                     Swal.fire('Error', 'No se pudo eliminar la sede.', 'error')
+                    console.log(error)
                 }
             }
         })
@@ -79,8 +77,8 @@ export  function LocationsTable({locations}: {locations: LocationWithCompany[]} 
           <tbody>
             {filtered.map((loc) => (
               <tr key={loc.id} className=" hover:bg-slate-200 transition-colors">
-                <td className="p-3">{loc.nombre_sede}</td>
-                <td className="p-3">{loc.companies.nombre}</td>
+                <td className="p-3">{loc.nombreSede}</td>
+                <td className="p-3">{loc.company?.nombre ?? 'Sin compañía'}</td>
                 <td className="p-3">{loc.ciudad}</td>
                 <td className="p-3">
                   {loc.estado ? 

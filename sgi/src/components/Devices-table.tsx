@@ -1,11 +1,10 @@
 "use client"
 import {useEffect, useState} from "react"
 import type { DeviceWithLocation } from "@/types"
-import { useRouter } from "next/navigation"
 import { SearchInput } from "./table/SearchInput"
+import { formatDate } from "@/lib/utils"
 export function DevicesTable({devices}: {devices: DeviceWithLocation[]}){
     const [search, setSearch] = useState("")
-    const router = useRouter()
     const [debouncedSearch, setDebouncedSearch] = useState("")
     useEffect(()=>{
         const handler = setTimeout(()=>{
@@ -15,7 +14,6 @@ export function DevicesTable({devices}: {devices: DeviceWithLocation[]}){
     },[search])
     const filtered = devices.filter((device)=>
         device.serial.toLowerCase().includes(debouncedSearch.toLowerCase()))
-    console.log("Filtered devices:", filtered) // Log the filtered devices for debugging
     return(
         <div className="rounded-xl border border-gray-400 bg-white shadow-sm p-6">
             <SearchInput
@@ -38,7 +36,7 @@ export function DevicesTable({devices}: {devices: DeviceWithLocation[]}){
                             <tr key={device.id} className="text-center hover:bg-slate-200 transition-colors">
                                 <td className="p-3">{device.serial}</td>
                                 <td className="p-3">{device.locations?.nombre_sede ?? "N/A"}</td>
-                                <td className="p-3">{new Date(device.fecha_asignacion).toLocaleDateString()}</td>
+                                <td className="p-3">{formatDate(device.fecha_asignacion)}</td>
                                 <td className="p-3">{device.descripcion ?? "N/A"}</td>
                             </tr>
                         ))}

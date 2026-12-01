@@ -1,12 +1,13 @@
 "use client"
 import {useState, useEffect} from "react"
-import type { CompanyWithLocations } from '@/types'
 import { SearchInput } from "./table/SearchInput"
 import { useRouter } from "next/navigation"
 import { NewCompanyForm } from "./NewCompanyForm"
 import { Modal } from "./modal"
+import type { CompanyDTO } from '@/lib/dto/company'
 
-export function CompaniesTable({companies}: {companies: CompanyWithLocations[]}){
+
+export function CompaniesTable({companies}: {companies: CompanyDTO[]}){
     const [search, setSearch] = useState("")
     const [debouncedSearch, setDebouncedSearch] = useState("")
     useEffect(()=>{
@@ -19,7 +20,7 @@ export function CompaniesTable({companies}: {companies: CompanyWithLocations[]})
         company.nombre.toLowerCase().includes(debouncedSearch.toLowerCase())
     )
     const [isOpen, setIsOpen] = useState(false)
-    const [selectedCompany, setSelectedCompany] = useState<CompanyWithLocations | null>(null)
+    const [selectedCompany, setSelectedCompany] = useState<CompanyDTO | null>(null)
     const router = useRouter()
   
     const handleSuccess = () => {
@@ -49,31 +50,32 @@ export function CompaniesTable({companies}: {companies: CompanyWithLocations[]})
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((company) => (
-                  <tr key={company.id} className=" hover:bg-slate-200 transition-colors">
-                    <td className="p-3">{company.nombre}</td>
-                    <td className="p-3">{company.NIT}</td>
-                    <td className="p-3">
-                      {company.locations && company.locations.length > 0 
-                          ? `${company.locations[0].nombre_sede} - ${company.locations[0].ciudad}`
-                          : "Sin sede"}
-                      </td>
-                    <td className="p-3">{new Date(company.fecha_creacion).toLocaleDateString()}</td>
-                    <td className="p-3">
-                      <button
-                        onClick={() => {
-                          setSelectedCompany(company)
-                          setIsOpen(true)
-                        }}
-                        className="bg-sky-500 text-white px-4 py-2 rounded-md hover:bg-sky-600"
-                      >
-                        Editar
-                      </button>
-                    </td>
-                  </tr>
-
-                ))}
-              </tbody>
+              {filtered.map((company) => (
+                <tr key={company.id} className="hover:bg-slate-200 transition-colors">
+                  <td className="p-3">{company.nombre}</td>
+                  <td className="p-3">{company.NIT}</td>
+                  <td className="p-3">
+                    {company.locations.length > 0
+                      ? `${company.locations[0].nombreSede} - ${company.locations[0].ciudad}`
+                      : "Sin sede"}
+                  </td>
+                  <td className="p-3">
+                    {new Date(company.fechaCreacion).toLocaleDateString()}
+                  </td>
+                  <td className="p-3">
+                    <button
+                      onClick={() => {
+                        setSelectedCompany(company)
+                        setIsOpen(true)
+                      }}
+                      className="bg-sky-500 text-white px-4 py-2 rounded-md hover:bg-sky-600"
+                    >
+                      Editar
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
             </table>
             {selectedCompany && (
               <Modal

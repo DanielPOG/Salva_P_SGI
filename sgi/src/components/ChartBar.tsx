@@ -29,7 +29,7 @@ const conteo = Array(12).fill(0)
 devicesFecha?.forEach((device) => {
   if (!device.fecha_asignacion) return
 
-  const mes = new Date(device.fecha_asignacion).getMonth()
+  const mes = Number(device.fecha_asignacion.slice(5,7)) - 1
 
   conteo[mes]++
 })

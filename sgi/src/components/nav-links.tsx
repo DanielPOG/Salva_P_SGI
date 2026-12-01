@@ -8,7 +8,7 @@ import {
   PhoneIcon,
 } from '@heroicons/react/24/outline';
 
-import { usePathname } from 'next/dist/client/components/navigation';
+import { usePathname } from 'next/navigation';
 const links = [
   { name: 'Dashboard', href: '/', icon: HomeIcon },
   { name: 'Compañias', href: '/companies', icon: UserGroupIcon },

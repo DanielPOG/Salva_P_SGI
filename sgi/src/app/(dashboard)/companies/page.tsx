@@ -1,18 +1,32 @@
 import { CompaniesTable } from "@/components/companies-table";
 import { createClient } from "@/lib/supabase/server";
+import { toCompanyDTOList } from "@/lib/dto/company"
 import { CreateCompanyModal } from "@/components/CreateCompanyModal"
+import { verifyAdminSession } from "@/lib/dal"
+
 export default async function Companies(){
-    const { data: companies } = await createClient()
-    .from("companies")
+    await verifyAdminSession()
+    const supabase= await createClient()
+    const { data, error } = await supabase
+    .from('companies')
     .select(`
-        *,
+        id,
+        nombre,
+        NIT,
+        fecha_creacion,
         locations (
+        id,
         nombre_sede,
         ciudad,
+        direccion,
+        estado,
         company_id
         )
     `)
-    .order("fecha_creacion", { ascending: false });
+    if (error) {
+        return <p className="text-red-600">Error al cargar empresas</p>
+    }
+    const companies = toCompanyDTOList(data)
     return(
         <main className="max-w-7xl mx-auto p-8">
             <div className="flex items-center justify-between">
@@ -22,7 +36,7 @@ export default async function Companies(){
                 </div>
                 <CreateCompanyModal />
             </div>
-            <CompaniesTable companies={companies ?? []} />
+            <CompaniesTable companies={companies} />
         </main>
     )
 }
