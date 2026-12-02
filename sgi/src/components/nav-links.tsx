@@ -29,7 +29,7 @@ export default function NavLinks() {
             className=
             {   ` flex h-12 grow items-center justify-center gap-2 rounded-md 
                 bg-gray-50 p-3 text-sm font-medium hover:bg-sky-100 hover:text-blue-600 md:flex-none 
-                md:justify-start md:p-2 md:px-3  border-b-2 border-pink-300
+                md:justify-start md:p-2 md:px-3 
                 ${pathname === link.href ? 'bg-sky-300': ''}
                 `}
           

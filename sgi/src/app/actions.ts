@@ -7,7 +7,7 @@ import { redirect } from "next/navigation"
 import { verifyAdminSession } from '@/lib/dal'
 import { ActionState } from '@/types/action-state'
 import { todayISODate } from "@/lib/utils"
-// Schemas
+
 const companySchema = z.object({
   nombre: z.string().min(1, 'El nombre es obligatorio'),
   NIT: z.string().min(1, 'El NIT es obligatorio'),
@@ -39,12 +39,12 @@ const deviceAssignmentSchema = z.object({
     serial: z.string().min(1, 'El serial es obligatorio'),
     location_id: z.string().transform((val)=>Number(val)),
 })
-// Actions
+
 
 export async function createCompany(prevState: ActionState , formData: FormData): Promise<ActionState>{
     await verifyAdminSession()
     const supabase = await createClient()
-    // validar esquema
+  
     const validated = companySchema.safeParse({
         nombre: formData.get("nombre"),
         NIT: formData.get("NIT")
