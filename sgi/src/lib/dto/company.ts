@@ -12,28 +12,17 @@ export interface CompanyDTO {
   nombre: string
   NIT: string
   fechaCreacion: string
-  locations: {
-    id: string
-    nombreSede: string
-    ciudad: string
-    direccion: string
-    estado: boolean
-  }[]
+  primeraSede: { nombre_sede: string ; ciudad: string } | null
 }
 
 export function toCompanyDTO(row: CompanyWithLocationsRow): CompanyDTO {
+  const first = row.locations?.[0]
   return {
     id: String(row.id),
     nombre: row.nombre,
     NIT: row.NIT,
     fechaCreacion: row.fecha_creacion,
-    locations: (row.locations ?? []).map((loc) => ({
-      id: String(loc.id),
-      nombreSede: loc.nombre_sede,
-      ciudad: loc.ciudad,
-      direccion: loc.direccion,
-      estado: loc.estado,
-    })),
+    primeraSede: first ? { nombre_sede: first.nombre_sede, ciudad: first.ciudad }: null,
   }
 }
 

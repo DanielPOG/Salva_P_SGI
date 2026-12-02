@@ -1,6 +1,5 @@
 "use client"
 import {useState} from "react"
-import Swal from "sweetalert2"
 import {deleteLocation} from "@/app/actions"
 import { useRouter } from "next/navigation"
 import { SearchInput } from "./table/SearchInput"
@@ -17,7 +16,8 @@ export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
     )
     const handleDelete = async (e: React.SyntheticEvent<HTMLFormElement, SubmitEvent>, id: string) => {
        e.preventDefault()
-               Swal.fire({
+       const Swal = (await import("sweetalert2")).default
+       const result = await Swal.fire({
             title: '¿Estás seguro?',
             text: "¡No podrás revertir esta acción!",
             icon: 'warning',
@@ -31,24 +31,23 @@ export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
                 cancelButton: 'bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg mr-3'
             },
             buttonsStyling: false
-        }).then(async (result) => {
-            if (result.isConfirmed) {
-                try {
-                    await deleteLocation(id)
-                    router.refresh()
-                    Swal.fire({
-                        title: '¡Eliminado!',
-                        text: 'La sede ha sido eliminada correctamente.',
-                        icon: 'success',
-                        customClass: { confirmButton: 'bg-green-500 text-white py-2 px-4 rounded-lg' },
-                        buttonsStyling: false
-                    })
-                } catch (error) {
-                    Swal.fire('Error', 'No se pudo eliminar la sede.', 'error')
-                    console.error(error)
-                }
-            }
         })
+        if (!result.isConfirmed) return
+
+        try{
+          await deleteLocation(id)
+          router.refresh()
+          Swal.fire({
+                      title: '¡Eliminado!',
+                      text: 'La sede ha sido eliminada correctamente.',
+                      icon: 'success',
+                      customClass: { confirmButton: 'bg-green-500 text-white py-2 px-4 rounded-lg' },
+                      buttonsStyling: false
+                    })
+        }catch(error){
+          console.error(error)
+          Swal.fire("Error", "No se pudo eliminar la sede", "error")
+        }
     }
     return (
     <div className="rounded-xl border border-gray-400 bg-white shadow-sm p-6">

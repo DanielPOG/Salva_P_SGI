@@ -52,9 +52,10 @@ export function CompaniesTable({companies}: {companies: CompanyDTO[]}){
                   <td className="p-3">{company.nombre}</td>
                   <td className="p-3">{company.NIT}</td>
                   <td className="p-3">
-                    {company.locations.length > 0
-                      ? `${company.locations[0].nombreSede} - ${company.locations[0].ciudad}`
-                      : "Sin sede"}
+                    {company.primeraSede
+                      ? `${company.primeraSede.nombre_sede} (${company.primeraSede.ciudad})`
+                      : "Sin Sede"
+                    }
                   </td>
                   <td className="p-3">
                     {new Date(company.fechaCreacion).toLocaleDateString()}
