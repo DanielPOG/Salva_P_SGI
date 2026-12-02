@@ -1,13 +1,8 @@
-import { Location } from "./location";
-export interface Device {
-  id: string;
-  serial: string;
-  location_id: string;
-  fecha_asignacion: Date;
-  descripcion?: string;
-}
+import type { Tables } from "./supabase"
+
+export type Device= Tables<"devices">
 
 
 export type DeviceWithLocation = Device & {
-    locations: Pick<Location, "nombre_sede" | "ciudad" | "direccion" | "estado">;
+    locations: {nombre_sede: string} | null
 }

@@ -1,30 +1,22 @@
 'use client' 
 
-import { useState } from 'react'
-import { Modal } from '@/components/modal'
+import { Modal } from '@/components/Modal'
 import { NewCompanyForm } from "@/components/NewCompanyForm" 
-import { useRouter } from 'next/navigation'
+import { useModalForm } from "@/hooks/useModalForm"
 
 
 export function CreateCompanyModal() {
-  const [isOpen, setIsOpen] = useState(false)
-  const router = useRouter()
-
-  const handleSuccess = () => {
-    setIsOpen(false)
-    router.refresh() 
-  }
-
+  const { isOpen, open, close, handleSuccess } = useModalForm()
   return (
     <>
       <button
-        onClick={() => setIsOpen(true)}
+        onClick={open}
         className="bg-sky-300 text-black px-4 py-2 rounded hover:bg-sky-400 transition mb-6"
       >
         + Agregar Compañía
       </button>
 
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Registrar Nueva Compañía">
+      <Modal isOpen={isOpen} onClose={close} title="Registrar Nueva Compañía">
         <NewCompanyForm mode="create" onSuccess={handleSuccess} />
       </Modal>
     </>

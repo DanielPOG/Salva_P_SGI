@@ -1,29 +1,23 @@
 "use client"
-import {useEffect, useState} from "react"
-import Swal from "sweetalert2"
+import {useState} from "react"
 import {deleteLocation} from "@/app/actions"
-import type { LocationWithCompany } from '@/types'
 import { useRouter } from "next/navigation"
 import { SearchInput } from "./table/SearchInput"
+import { LocationDTO } from "@/lib/dto/location"
+import { useDebouncedValue } from "@/hooks/useDebouncedValue"
 
-export  function LocationsTable({locations}: {locations: LocationWithCompany[]} ) {
-    const [search, setSearch] = useState('')
+export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
+    const [search, setSearch] = useState("")
+    const debouncedSearch = useDebouncedValue(search)
     const router = useRouter()
-    const [debouncedSearch, setDebouncedSearch] = useState('')
-    useEffect(() => {
-        const handler = setTimeout(() => {
-            setDebouncedSearch(search)
-        }, 400) 
-        return () => {
-            clearTimeout(handler)
-        }
-      }, [search])
+
     const filtered = locations.filter((loc) =>
-        loc.nombre_sede.toLowerCase().includes(debouncedSearch.toLowerCase())
-      )
+        loc.nombreSede.toLowerCase().includes(debouncedSearch.toLowerCase())
+    )
     const handleDelete = async (e: React.SyntheticEvent<HTMLFormElement, SubmitEvent>, id: string) => {
        e.preventDefault()
-               Swal.fire({
+       const Swal = (await import("sweetalert2")).default
+       const result = await Swal.fire({
             title: '¿Estás seguro?',
             text: "¡No podrás revertir esta acción!",
             icon: 'warning',
@@ -37,26 +31,23 @@ export  function LocationsTable({locations}: {locations: LocationWithCompany[]} 
                 cancelButton: 'bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg mr-3'
             },
             buttonsStyling: false
-        }).then(async (result) => {
-            // Si el usuario confirma en la alerta visual...
-            if (result.isConfirmed) {
-                try {
-                    // Ejecutamos tu Server Action pasando el ID directamente
-                    await deleteLocation(id)
-                    router.refresh()
-                    // Alerta opcional de éxito
-                    Swal.fire({
-                        title: '¡Eliminado!',
-                        text: 'La sede ha sido eliminada correctamente.',
-                        icon: 'success',
-                        customClass: { confirmButton: 'bg-green-500 text-white py-2 px-4 rounded-lg' },
-                        buttonsStyling: false
-                    })
-                } catch (error) {
-                    Swal.fire('Error', 'No se pudo eliminar la sede.', 'error')
-                }
-            }
         })
+        if (!result.isConfirmed) return
+
+        try{
+          await deleteLocation(id)
+          router.refresh()
+          Swal.fire({
+                      title: '¡Eliminado!',
+                      text: 'La sede ha sido eliminada correctamente.',
+                      icon: 'success',
+                      customClass: { confirmButton: 'bg-green-500 text-white py-2 px-4 rounded-lg' },
+                      buttonsStyling: false
+                    })
+        }catch(error){
+          console.error(error)
+          Swal.fire("Error", "No se pudo eliminar la sede", "error")
+        }
     }
     return (
     <div className="rounded-xl border border-gray-400 bg-white shadow-sm p-6">
@@ -79,8 +70,8 @@ export  function LocationsTable({locations}: {locations: LocationWithCompany[]} 
           <tbody>
             {filtered.map((loc) => (
               <tr key={loc.id} className=" hover:bg-slate-200 transition-colors">
-                <td className="p-3">{loc.nombre_sede}</td>
-                <td className="p-3">{loc.companies.nombre}</td>
+                <td className="p-3">{loc.nombreSede}</td>
+                <td className="p-3">{loc.company?.nombre ?? 'Sin compañía'}</td>
                 <td className="p-3">{loc.ciudad}</td>
                 <td className="p-3">
                   {loc.estado ? 

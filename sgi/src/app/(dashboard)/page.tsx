@@ -3,39 +3,37 @@ import { ChartBar } from "@/components/ChartBar";
 import { ChartPieDonutText } from "@/components/ChartPie";
 import { createClient } from "@/lib/supabase/server"
 import { Building, MonitorSmartphone } from "lucide-react";
+import { verifyAdminSession } from "@/lib/dal";
 export default async function Home(){
-    // obtener conteo de devices total
-    const { count: countDevice } = await createClient()
-    .from("devices")
-    .select("*", { count: "exact", head: true });
-    // TODO: arreglar el caso de uso es function de asignar
-    const { count: countDeviceAssigned } = await createClient()
-    .from("devices")
-    .select("*", { count: "exact", head: true })
-    .not("location_id", "is", null);
-    // contoeo de sedes activas 
-    const { count: countLocation } = await createClient()
-    .from("locations")
-    .select("*", { count: "exact", head: true })
-    .eq("estado", true);
-    // conteo de compañias activas 
-    const { count: countCompany} = await createClient()
-    .from("companies")
-    .select("*", {count:"exact", head: true });
-
-    const { data: sedes}= await createClient()
-    .from("locations")
-    .select("nombre_sede, devices(serial)")
-    const { data: devicesFecha } = await createClient()
-    .from("devices")
-    .select("fecha_asignacion");
+    await verifyAdminSession()
+    const supabase = await createClient()
+    const [
+        { count: countDevice , error: e1},
+        { count: countDeviceAssigned, error: e2},
+        { count: countLocation, error: e3 },
+        { count: countCompany, error: e4 },
+        { data: sedes, error: e5 },
+        { data: devicesFecha, error: e6},
+    ] = await Promise.all([
+        supabase.from("devices").select("*", { count: "exact", head: true }),
+        supabase.from("devices").select("*", { count: "exact", head: true }).not("location_id", "is", null),
+        supabase.from("locations").select("*", { count: "exact", head: true }).eq("estado", true),
+        supabase.from("companies").select("*", { count: "exact", head: true }),
+        supabase.from("locations").select("nombre_sede, devices(serial)"),
+        supabase.from("devices").select("fecha_asignacion"),
+    ])
+    const error =  e1 ?? e2 ?? e3 ?? e4 ?? e5 ?? e6
+    if(error){
+        console.error("Error carga:", error)
+        throw new Error("No se pudieron cargar los datos")
+    }
     return(
         <main className="max-w-7xl mx-auto p-8">
             <h1 className="text-3xl font-bold mb-4">Dashboard</h1>
             <h2 className="text-xs font-light opacity-75">Resumen del inventario, sedes y mantenimiento de dispositivos médicos.</h2>
             <article className="mt-6">
                 <section className="grid grid-cols-1 mb-2 md:grid-cols-2 mb-3 xl:grid-cols-2 gap-6 mb-5">
-                    <Card number={countDevice?.toString() || "0"} sedes={countDevice?.toString() || "0"} icon={<MonitorSmartphone />} subtitle="Dispositivos Asignados">
+                    <Card number={countDevice?.toString() || "0"} sedes={countDeviceAssigned?.toString() || "0"} icon={<MonitorSmartphone />} subtitle="Dispositivos Asignados">
                         <p className="text-[0.800rem] font-light opacity-75">Dispositivos Totales</p>
                     </Card>
                     <Card number={countCompany?.toString() || "0"} sedes={countLocation?.toString() || "0"} icon={<Building />} subtitle="Sedes Activas">
