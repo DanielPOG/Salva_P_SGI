@@ -24,7 +24,8 @@ export default async function Companies(){
         )
     `)
     if (error) {
-        return <p className="text-red-600">Error al cargar empresas</p>
+        console.error("Error al cargar compañias:", error)
+        throw new Error("No se puedieron cargar compañias")
     }
     const companies = toCompanyDTOList(data)
     return(

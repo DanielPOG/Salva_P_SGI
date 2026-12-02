@@ -15,29 +15,24 @@ type CompanyLookup = Pick<
   "id" | "nombre"
 >
 
-export default async function Home() {
+export default async function Sedes() {
   await verifyAdminSession()
   const supabase= await createClient()
-  const {data, error } = await supabase
-    .from("locations")
-  .select(`
-    id,
-    company_id,
-    nombre_sede,
-    ciudad,
-    direccion,
-    estado
-    `)
-    .order("nombre_sede")
-    if (error) {
-        return <p className="text-red-600">Error al cargar empresas</p>
-    }
-  const { data: companies } = await supabase
-  .from('companies')
-    .select('id, nombre')
-    .order('nombre')
+  const [
+    { data, error: locationsError},
+    { data: companies, error: companiesError,}
+  ]= await Promise.all([
+    supabase.from("locations")
+      .select("id, company_id, nombre_sede, ciudad, direccion, estado"),
+    supabase.from("companies").select("id, nombre").order("nombre")
+  ])
+  const error = locationsError ?? companiesError
+  if(error){
+    console.error("Error cargando sedes:", error)
+    throw new Error("No se pudieron cargar las sedes")
+  }
   const locationRows = (data ?? []) as LocationRow[]
-  const companyRows = (companies ?? []) as CompanyLookup[]
+  const companyRows = (companies ?? []) as CompanyLookup[] 
   const locations = toLocationDTOList(locationRows, companyRows)
   return (
     <main className="max-w-7xl mx-auto p-8">

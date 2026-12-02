@@ -8,12 +8,12 @@ export default async function Home(){
     await verifyAdminSession()
     const supabase = await createClient()
     const [
-        { count: countDevice },
-        { count: countDeviceAssigned },
-        { count: countLocation },
-        { count: countCompany },
-        { data: sedes },
-        { data: devicesFecha},
+        { count: countDevice , error: e1},
+        { count: countDeviceAssigned, error: e2},
+        { count: countLocation, error: e3 },
+        { count: countCompany, error: e4 },
+        { data: sedes, error: e5 },
+        { data: devicesFecha, error: e6},
     ] = await Promise.all([
         supabase.from("devices").select("*", { count: "exact", head: true }),
         supabase.from("devices").select("*", { count: "exact", head: true }).not("location_id", "is", null),
@@ -22,6 +22,11 @@ export default async function Home(){
         supabase.from("locations").select("nombre_sede, devices(serial)"),
         supabase.from("devices").select("fecha_asignacion"),
     ])
+    const error =  e1 ?? e2 ?? e3 ?? e4 ?? e5 ?? e6
+    if(error){
+        console.error("Error carga:", error)
+        throw new Error("No se pudieron cargar los datos")
+    }
     return(
         <main className="max-w-7xl mx-auto p-8">
             <h1 className="text-3xl font-bold mb-4">Dashboard</h1>
