@@ -38,21 +38,21 @@ export type Database = {
       devices: {
         Row: {
           descripcion: string | null
-          fecha_asignacion: string
+          fecha_asignacion: string | null
           id: number
           location_id: number | null
           serial: string
         }
         Insert: {
           descripcion?: string | null
-          fecha_asignacion: string
+          fecha_asignacion: string | null 
           id?: number
           location_id?: number | null
           serial: string
         }
         Update: {
           descripcion?: string | null
-          fecha_asignacion?: string
+          fecha_asignacion?: string | null
           id?: number
           location_id?: number | null
           serial?: string

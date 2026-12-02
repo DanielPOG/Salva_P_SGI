@@ -3,17 +3,8 @@ import { LocationsTable } from '@/components/locations-table'
 import { CreateLocationModal } from "@/components/CreateLocationModal";
 import { verifyAdminSession } from "@/lib/dal"
 import { toLocationDTOList } from "@/lib/dto/location"
-import type { Database } from "@/types/supabase"
 
-type LocationRow = Pick<
-  Database["public"]["Tables"]["locations"]["Row"],
-  "id" | "company_id" | "nombre_sede" | "ciudad" | "direccion" | "estado"
->
 
-type CompanyLookup = Pick<
-  Database["public"]["Tables"]["companies"]["Row"],
-  "id" | "nombre"
->
 
 export default async function Sedes() {
   await verifyAdminSession()
@@ -31,8 +22,8 @@ export default async function Sedes() {
     console.error("Error cargando sedes:", error)
     throw new Error("No se pudieron cargar las sedes")
   }
-  const locationRows = (data ?? []) as LocationRow[]
-  const companyRows = (companies ?? []) as CompanyLookup[] 
+  const locationRows = (data ?? []) 
+  const companyRows = (companies ?? []) 
   const locations = toLocationDTOList(locationRows, companyRows)
   return (
     <main className="max-w-7xl mx-auto p-8">

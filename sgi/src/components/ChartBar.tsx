@@ -20,7 +20,7 @@ import {
 
 
 
-export function ChartBar({devicesFecha}: {devicesFecha: {fecha_asignacion: string}[]}) {
+export function ChartBar({devicesFecha}: {devicesFecha: {fecha_asignacion: string | null}[]}) {
   const meses = [
   "Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic",]
 

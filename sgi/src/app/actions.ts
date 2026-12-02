@@ -30,9 +30,8 @@ const locationSchema = z.object({
 
 const deviceSchema = z.object({
     serial: z.string().min(1, 'El serial es obligatorio'),
-    location_id: z
-    .preprocess((val) => (val === "" ? null : val), z.string().nullable().optional())
-    .nullable(),
+    location_id: z.string().regex(/^\d+$/, 'Sede inválida').nullable()
+    .transform((v) => (v ? Number(v): null)),
     fecha_asignacion: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Fecha inválida').nullable(),
     descripcion: z.string().optional(),
 })
@@ -61,6 +60,8 @@ export async function createCompany(prevState: ActionState , formData: FormData)
 }   
 export async function updateCompany(companyId: string, prevState: ActionState, formData: FormData): Promise<ActionState>{
     await verifyAdminSession()
+    const id = Number(companyId)
+    if (!Number.isInteger(id)) return { message: "Compañía inválida" }
     const supabase = await createClient()
     const validated = companyUpdateSchema.safeParse({
         nombre: formData.get("nombre"),
@@ -68,7 +69,7 @@ export async function updateCompany(companyId: string, prevState: ActionState, f
     if(!validated.success){
         return {errors: z.treeifyError(validated.error)}
     }
-    const {error} = await supabase.from("companies").update(validated.data).eq("id", companyId)
+    const {error} = await supabase.from("companies").update(validated.data).eq("id", id)
     if(error) return {message: error.message}
     revalidatePath("/companies")
     return {success: true}
@@ -94,8 +95,10 @@ export async function createLocation(prevState: ActionState, formData: FormData)
 
 export async function deleteLocation(id:string){
     await verifyAdminSession()
+    const locationId = Number(id)
+    if(!Number.isInteger(locationId)) throw new Error("Sede invalida")
     const supabase = await createClient()
-    const { error } = await supabase.from("locations").delete().eq("id",id)
+    const { error } = await supabase.from("locations").delete().eq("id",locationId)
     if (error){
         throw new Error("No se pudo eliminar la sede")
     }

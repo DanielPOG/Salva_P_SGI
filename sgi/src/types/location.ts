@@ -1,17 +1,8 @@
 import { Company } from "./company";
+import type { Tables } from "./supabase"
 
-export interface Location{
-    id: string;
-    nombre_sede: string;
-    ciudad: string;
-    direccion: string;
-    estado: boolean;
-}
-
-export interface LocationRow extends Location {
-  company_id: number;
-}
-
+export type Location = Tables<"locations">
+export type LocationRow = Location
 export type LocationWithCompany = LocationRow & {
   companies: Company[]
 }
