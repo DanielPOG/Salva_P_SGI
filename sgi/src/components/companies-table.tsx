@@ -58,7 +58,7 @@ export function CompaniesTable({companies}: {companies: CompanyDTO[]}){
                     }
                   </td>
                   <td className="p-3">
-                    {new Date(company.fechaCreacion).toLocaleDateString()}
+                    {company.fechaCreacion}
                   </td>
                   <td className="p-3">
                     <button

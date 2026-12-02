@@ -13,3 +13,7 @@ export function formatDate(value: string | null): string{
   const [y,m,d] = value.slice(0,10).split("-").map(Number)
   return new Date(y, m - 1, d).toLocaleDateString("es-CO")
 }
+
+export function formatTimestamp(value: string, timeZone = "America/Bogota"): string{
+  return new Date(value).toLocaleDateString("es-CO", {timeZone})
+}
