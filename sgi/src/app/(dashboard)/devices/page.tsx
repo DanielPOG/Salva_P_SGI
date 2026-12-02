@@ -3,7 +3,7 @@ import { CreateDeviceModal } from "@/components/CreateDeviceModal"
 import { DevicesTable} from "@/components/Devices-table"
 import { createClient } from "@/lib/supabase/server"
 import { verifyAdminSession } from "@/lib/dal"
-
+import { toDeviceDTOList } from "@/lib/dto/device"
 export default async function Devices(){
     await verifyAdminSession()
     const supabase= await createClient()
@@ -36,7 +36,7 @@ export default async function Devices(){
             </div>
             <div className="mb-4">
             </div>
-            <DevicesTable devices={devices ?? []}/>
+            <DevicesTable devices={toDeviceDTOList(devices ?? [])}/>
         </main>
     )
 }

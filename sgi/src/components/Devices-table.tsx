@@ -1,10 +1,10 @@
 "use client"
 import {useState} from "react"
-import type { DeviceWithLocation } from "@/types"
 import { SearchInput } from "./table/SearchInput"
 import { formatDate } from "@/lib/utils"
+import { DeviceDTO } from "@/lib/dto/device"
 import { useDebouncedValue } from "@/hooks/useDebouncedValue"
-export function DevicesTable({devices}: {devices: DeviceWithLocation[]}){
+export function DevicesTable({devices}: {devices: DeviceDTO[]}){
     const [search, setSearch] = useState("")
     const debouncedSearch = useDebouncedValue(search)
     const filtered = devices.filter((device)=>
@@ -30,8 +30,8 @@ export function DevicesTable({devices}: {devices: DeviceWithLocation[]}){
                         {filtered.map((device)=>(
                             <tr key={device.id} className="text-center hover:bg-slate-200 transition-colors">
                                 <td className="p-3">{device.serial}</td>
-                                <td className="p-3">{device.locations?.nombre_sede ?? "N/A"}</td>
-                                <td className="p-3">{formatDate(device.fecha_asignacion)}</td>
+                                <td className="p-3">{device.sedeNombre ?? "N/A"}</td>
+                                <td className="p-3">{formatDate(device.fechaAsignacion)}</td>
                                 <td className="p-3">{device.descripcion ?? "N/A"}</td>
                             </tr>
                         ))}
