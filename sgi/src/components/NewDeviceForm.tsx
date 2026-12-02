@@ -5,6 +5,7 @@ import { createDevice } from "@/app/actions"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef } from "react"
 import type { Location } from "@/types/location"
+import { FieldError } from "./FieldError"
 type AwaitedCreateDeviceResponse = Awaited<ReturnType<typeof createDevice>>
 const initialState = {} as AwaitedCreateDeviceResponse
 
@@ -37,30 +38,24 @@ export function NewDeviceForm({locations, onSuccess}: NewDeviceFormProps){
                         </option>
                     ))}
                 </select>
-                {state && "errors" in state && state.errors?.properties?.location_id && (
-                    <p className="text-red-500 text-sm mt-1">{state.errors.properties.location_id.errors[0]}</p>
-                )}
+                <FieldError state={state} field="location_id" />
             </div>
             <label className="block text-sm font-medium mb-1 ">Serial del dispositivo</label>
             <input type="text" name="serial" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
               focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
-            {state && "errors" in state && state.errors?.properties?.serial && (
-                <p className="text-red-500 text-sm mt-1">{state.errors.properties.serial.errors[0]}</p>
-            )}
+            <FieldError state={state} field="serial" />
             <div>
                 <label className="block text-sm font-medium mb-1 ">Fecha de asignación (solo si eliges la sede)</label>
                 <input type="date" name="fecha_asignacion" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
                 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
-                {state.errors?.properties?.fecha_asignacion?.errors?.[0] && (
-                    <p className="text-red-500 text-sm mt-1">{state.errors.properties.fecha_asignacion.errors[0]}</p>
-                )}
+                <FieldError state={state} field="fecha_asignacion" />
             </div>
             <div>
                 <label className="block text-sm font-medium mb-1 ">Descripción</label>
                 <input type="text" name="descripcion" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
               focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
             </div>
-            {state.message && <p className="text-red-500">{state.message}</p>}
+            <FieldError state={state} field="descripcion" />
             <button type="submit" className="bg-sky-300 text-black px-4 py-2 rounded hover:bg-sky-400 transition">
                 {pending ? "Guardando..." : "Guardar"}
             </button>

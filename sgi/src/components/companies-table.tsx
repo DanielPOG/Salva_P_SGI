@@ -1,21 +1,18 @@
 "use client"
-import {useState, useEffect} from "react"
+import {useState} from "react"
 import { SearchInput } from "./table/SearchInput"
 import { useRouter } from "next/navigation"
 import { NewCompanyForm } from "./NewCompanyForm"
 import { Modal } from "./modal"
 import type { CompanyDTO } from '@/lib/dto/company'
+import { useDebouncedValue } from "@/hooks/useDebouncedValue"
 
 
 export function CompaniesTable({companies}: {companies: CompanyDTO[]}){
+    
     const [search, setSearch] = useState("")
-    const [debouncedSearch, setDebouncedSearch] = useState("")
-    useEffect(()=>{
-      const handler = setTimeout(()=>{
-        setDebouncedSearch(search)
-      }, 400)
-      return () => clearTimeout(handler)
-    },[search])
+    const debouncedSearch = useDebouncedValue(search)
+
     const filtered = companies.filter((company) =>
         company.nombre.toLowerCase().includes(debouncedSearch.toLowerCase())
     )

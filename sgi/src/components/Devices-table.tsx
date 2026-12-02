@@ -1,17 +1,12 @@
 "use client"
-import {useEffect, useState} from "react"
+import {useState} from "react"
 import type { DeviceWithLocation } from "@/types"
 import { SearchInput } from "./table/SearchInput"
 import { formatDate } from "@/lib/utils"
+import { useDebouncedValue } from "@/hooks/useDebouncedValue"
 export function DevicesTable({devices}: {devices: DeviceWithLocation[]}){
     const [search, setSearch] = useState("")
-    const [debouncedSearch, setDebouncedSearch] = useState("")
-    useEffect(()=>{
-        const handler = setTimeout(()=>{
-            setDebouncedSearch(search)
-        }, 400)
-        return () => clearTimeout(handler)
-    },[search])
+    const debouncedSearch = useDebouncedValue(search)
     const filtered = devices.filter((device)=>
         device.serial.toLowerCase().includes(debouncedSearch.toLowerCase()))
     return(

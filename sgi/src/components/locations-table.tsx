@@ -1,23 +1,17 @@
 "use client"
-import {useEffect, useState} from "react"
+import {useState} from "react"
 import Swal from "sweetalert2"
 import {deleteLocation} from "@/app/actions"
 import { useRouter } from "next/navigation"
 import { SearchInput } from "./table/SearchInput"
 import { LocationDTO } from "@/lib/dto/location"
+import { useDebouncedValue } from "@/hooks/useDebouncedValue"
 
 export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
-    const [search, setSearch] = useState('')
+    const [search, setSearch] = useState("")
+    const debouncedSearch = useDebouncedValue(search)
     const router = useRouter()
-    const [debouncedSearch, setDebouncedSearch] = useState('')
-    useEffect(() => {
-        const handler = setTimeout(() => {
-            setDebouncedSearch(search)
-        }, 400) 
-        return () => {
-            clearTimeout(handler)
-        }
-      }, [search])
+
     const filtered = locations.filter((loc) =>
         loc.nombreSede.toLowerCase().includes(debouncedSearch.toLowerCase())
     )

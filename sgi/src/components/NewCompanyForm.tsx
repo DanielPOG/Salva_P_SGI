@@ -4,6 +4,7 @@ import { useActionState } from 'react'
 import { createCompany, updateCompany } from '@/app/actions'
 import { useEffect } from 'react'
 import type { ActionState } from '@/types/action-state'
+import { FieldError } from './FieldError'
 
 const initialState: ActionState = {}
 type FormMode= "create" | "update"
@@ -43,9 +44,7 @@ export function NewCompanyForm({ onSuccess, mode, initialData }: NewCompanyFormP
           <input defaultValue={initialData?.nombre} name="nombre" type="text" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
               focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
           
-          {state.errors?.properties?.nombre?.errors?.[0] && (
-            <p className="text-red-500 text-sm mt-1">{state.errors.properties.nombre.errors[0]}</p>
-          )}
+          <FieldError state={state} field="nombre" />
         </div>
 
         {/* Campo NIT */}
@@ -64,17 +63,13 @@ export function NewCompanyForm({ onSuccess, mode, initialData }: NewCompanyFormP
                   focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
               
                 {mode === 'create' && state.errors?.properties?.NIT?.errors?.[0] && (
-                  <p className="text-red-500 text-sm mt-1">
-                    {state.errors.properties.NIT.errors[0]}
-                  </p>
+                  <FieldError state={state} field="NIT" />
                 )}
             </>
           )}
         </div>
 
-        {state && 'message' in state && state.message && (
-          <p className="text-red-500 text-sm">{state.message}</p>
-        )}
+        <FieldError state={state} field="NIT" />
 
         <button
           type="submit"
