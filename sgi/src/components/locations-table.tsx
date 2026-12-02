@@ -51,7 +51,7 @@ export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
                     })
                 } catch (error) {
                     Swal.fire('Error', 'No se pudo eliminar la sede.', 'error')
-                    console.log(error)
+                    console.error(error)
                 }
             }
         })

@@ -2,7 +2,7 @@
 import type { Location } from "@/types/location"
 import { useActionState, useEffect, useRef } from "react"
 import { assignDeviceToLocation } from "@/app/actions"
-import { useRouter } from "next/dist/client/components/navigation"
+import { useRouter } from "next/navigation"
 import { Device } from "@/types/device"
 type AssignDeviceFormProps={
     locations: Pick<Location, "id" | "nombre_sede">[]

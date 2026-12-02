@@ -150,7 +150,6 @@ export async function assignDeviceToLocation(prevState: ActionState, formData: F
         location_id: formData.get("location_id")
     })
     if(!validated.success){
-        console.log("erro",JSON.stringify(validated.error.format(), null, 2))
         return {errors: z.treeifyError(validated.error)}
     }
     const {error} = await supabase.from("devices").update({location_id: validated.data.location_id, fecha_asignacion: todayISODate()}).eq("serial", validated.data.serial)
