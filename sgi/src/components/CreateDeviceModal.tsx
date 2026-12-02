@@ -1,6 +1,6 @@
 "use client"
 
-import { Modal } from "@/components/modal"
+import { Modal } from "@/components/Modal"
 import { NewDeviceForm } from "@/components/NewDeviceForm"
 import { useModalForm } from "@/hooks/useModalForm"
 

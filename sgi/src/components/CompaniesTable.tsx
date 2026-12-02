@@ -3,7 +3,7 @@ import {useState} from "react"
 import { SearchInput } from "./table/SearchInput"
 import { useRouter } from "next/navigation"
 import { NewCompanyForm } from "./NewCompanyForm"
-import { Modal } from "./modal"
+import { Modal } from "./Modal"
 import type { CompanyDTO } from '@/lib/dto/company'
 import { useDebouncedValue } from "@/hooks/useDebouncedValue"
 

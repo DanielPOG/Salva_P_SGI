@@ -1,5 +1,5 @@
 import {createClient } from "@/lib/supabase/server"
-import { LocationsTable } from '@/components/locations-table'
+import { LocationsTable } from '@/components/LocationsTable'
 import { CreateLocationModal } from "@/components/CreateLocationModal";
 import { verifyAdminSession } from "@/lib/dal"
 import { toLocationDTOList } from "@/lib/dto/location"

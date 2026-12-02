@@ -1,4 +1,4 @@
-import { CompaniesTable } from "@/components/companies-table";
+import { CompaniesTable } from "@/components/CompaniesTable";
 import { createClient } from "@/lib/supabase/server";
 import { toCompanyDTOList } from "@/lib/dto/company"
 import { CreateCompanyModal } from "@/components/CreateCompanyModal"

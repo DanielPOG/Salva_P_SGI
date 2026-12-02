@@ -1,6 +1,6 @@
 import { AssignDeviceModal } from "@/components/AssignDeviceModal"
 import { CreateDeviceModal } from "@/components/CreateDeviceModal"
-import { DevicesTable} from "@/components/Devices-table"
+import { DevicesTable} from "@/components/DevicesTable"
 import { createClient } from "@/lib/supabase/server"
 import { verifyAdminSession } from "@/lib/dal"
 import { toDeviceDTOList } from "@/lib/dto/device"

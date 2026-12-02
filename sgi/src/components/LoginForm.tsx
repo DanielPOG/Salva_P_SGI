@@ -1,12 +1,9 @@
 'use client'
 
 import { useActionState } from 'react'
-import { useSearchParams } from 'next/navigation'
 import { signIn } from '../app/actions'
 
-export function LoginForm() {
-  const searchParams = useSearchParams()
-  const next = searchParams.get('next') ?? ''
+export function LoginForm({next}: { next:string }) {
   const [state, formAction, isPending] = useActionState(signIn, null)
 
   return (

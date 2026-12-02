@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Modal } from "@/components/modal"
+import { Modal } from "@/components/Modal"
 import { useRouter } from "next/navigation"
 import type { Location } from "@/types/location"
 import type { Device } from "@/types/device"

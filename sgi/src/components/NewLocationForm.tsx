@@ -4,7 +4,7 @@ import { useActionState } from 'react'
 import { createLocation } from '@/app/actions'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef } from 'react'
-import type { Company } from '@/types'
+import type { Company } from '@/types/company'
 import { FieldError } from './FieldError'
 type AwaitedCreateLocationResponse = Awaited<ReturnType<typeof createLocation>>
 const initialState = {} as AwaitedCreateLocationResponse

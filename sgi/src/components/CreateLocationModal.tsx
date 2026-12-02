@@ -1,6 +1,6 @@
 "use client"
 
-import { Modal} from "@/components/modal"
+import { Modal} from "@/components/Modal"
 import { NewLocationForm } from "@/components/NewLocationForm" 
 import { useModalForm } from "@/hooks/useModalForm"
 import type { Company } from "@/types/company"

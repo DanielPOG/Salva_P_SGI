@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import NavLinks from '@/components/nav-links'
-import { LogoutButton } from './logout-button'
+import NavLinks from '@/components/NavLinks'
+import { LogoutButton } from './LogoutButton'
 export default function SideNav(){
     return(
         <div className="flex h-full flex-col px-3 py-4 md:px-2">
