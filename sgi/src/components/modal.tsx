@@ -1,6 +1,6 @@
 'use client'
 
-import { ReactNode } from 'react'
+import { ReactNode, useEffect, useId, useRef } from 'react'
 
 interface ModalProps {
   isOpen: boolean
@@ -10,27 +10,41 @@ interface ModalProps {
 }
 
 export function Modal({ isOpen, onClose, title, children }: ModalProps) {
-  if (!isOpen) return null
-
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const titleId= useId()
+  
+  useEffect(()=>{
+    const dialog = dialogRef.current
+    if(!dialog) return 
+    if (isOpen && !dialog.open) dialog.showModal()
+    if (!isOpen && dialog.open) dialog.close()
+  }, [isOpen])
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 ">
-      {/* Caja del Modal */}
-      <div className="bg-white w-full max-w-md rounded-lg shadow-xl p-6 relative animate-in fade-in zoom-in-95 duration-200">
-        
-        {/* Cabecera */}
-        <div className="flex items-center justify-between mb-4 border-b pb-2">
-          <h2 className="text-xl font-bold text-gray-800">{title}</h2>
-          <button 
-            onClick={onClose} 
-            className="text-gray-500 hover:text-gray-700 text-2xl font-semibold p-1"
-          >
-            &times;
-          </button>
+     <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === dialogRef.current) onClose()
+      }}
+      className="m-auto w-full max-w-md max-h-[90vh] overflow-y-auto rounded-lg bg-white p-0 shadow-xl backdrop:bg-black/50"
+    >
+      {isOpen && (
+        <div className="p-6 animate-in fade-in zoom-in-95 duration-200">
+          <div className="flex items-center justify-between mb-4 border-b pb-2">
+            <h2 id={titleId} className="text-xl font-bold text-gray-800">{title}</h2>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Cerrar"
+              className="text-gray-500 hover:text-gray-700 text-2xl font-semibold p-1"
+            >
+              &times;
+            </button>
+          </div>
+          <div>{children}</div>
         </div>
-
-        {/* Cuerpo (Aquí cae el formulario) */}
-        <div>{children}</div>
-      </div>
-    </div>
+      )}
+    </dialog>
   )
 }

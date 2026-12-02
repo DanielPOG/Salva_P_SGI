@@ -25,7 +25,7 @@ export function AssignDeviceForm({locations, devicesUnassigned, onSuccess}: Assi
         <form action={formAction} className="flex flex-col gap-4">
             <div>
                 <label className="block text-sm font-medium mb-1">Sede</label>
-                <select name="location_id" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
+                <select name="location_id" required className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
                     focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition">
                     <option value="">Selecciona una sede...</option>
                     {locations.map((l)=>(
@@ -37,7 +37,7 @@ export function AssignDeviceForm({locations, devicesUnassigned, onSuccess}: Assi
             </div>
             <div>
                 <label className="block text-sm font-medium mb-1">Dispositivo</label>
-                <select name="serial" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
+                <select name="serial" required className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
                     focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition">
                     <option value="">Selecciona un dispositivo...</option>
                     {devicesUnassigned.map((d)=>(

@@ -30,7 +30,7 @@ const formRef = useRef<HTMLFormElement>(null) // <-- Referencia para controlar e
     <form action={formAction} className="flex flex-col gap-4">
       <div>
         <label className="block text-sm font-medium mb-1">Compañía</label>
-        <select name="company_id" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
+        <select name="company_id" required className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
               focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition">
           <option value="">Selecciona una compañía...</option>
           {companies.map((c) => (
