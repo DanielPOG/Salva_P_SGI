@@ -23,12 +23,12 @@ export interface CompanyDTO {
 
 export function toCompanyDTO(row: CompanyWithLocationsRow): CompanyDTO {
   return {
-    id: row.id,
+    id: String(row.id),
     nombre: row.nombre,
     NIT: row.NIT,
     fechaCreacion: row.fecha_creacion,
     locations: (row.locations ?? []).map((loc) => ({
-      id: loc.id,
+      id: String(loc.id),
       nombreSede: loc.nombre_sede,
       ciudad: loc.ciudad,
       direccion: loc.direccion,
