@@ -4,7 +4,7 @@ import { CreateLocationModal } from "@/components/CreateLocationModal";
 import { verifyAdminSession } from "@/lib/dal"
 import { toLocationDTOList } from "@/lib/dto/location"
 import { PageHeader } from "@/components/PageHeader";
-import { CreateCompanyModal } from "@/components/CreateCompanyModal";
+
 
 
 

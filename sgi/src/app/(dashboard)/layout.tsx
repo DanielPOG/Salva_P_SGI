@@ -7,12 +7,12 @@ export default function DashboardLayout({
 }) {
   return (
     <>
-        <aside className="w-full flex-none bg-gray-100 md:w-64">
+        <aside className="w-full flex-none border-b border-sidebar-border bg-sidebar md:w-64 md:border-b-0 md:border-r">
           <section>
             <SideNav />
           </section>
         </aside>
-        <main className="grow bg-sky-50 p-6 md:overflow-y-auto md:p-12">
+        <main className="grow bg-surface p-6 md:overflow-y-auto md:p-12">
           {children}
         </main>
     </>

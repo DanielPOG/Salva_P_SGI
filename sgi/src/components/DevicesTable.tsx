@@ -10,16 +10,16 @@ export function DevicesTable({devices}: {devices: DeviceDTO[]}){
     const filtered = devices.filter((device)=>
         device.serial.toLowerCase().includes(debouncedSearch.toLowerCase()))
     return(
-        <div className="rounded-xl border border-gray-400 bg-white shadow-sm p-6">
+        <div className="rounded-xl border border-border bg-white shadow-sm p-6">
             <SearchInput
             search={search}
             setSearch={setSearch}
             placeholder="Buscar por serial..."
             />
-           <div className="overflow-x-auto rounded-xl border border-gray-400 bg-white shadow-sm">
+           <div className="overflow-x-auto rounded-xl border border-border bg-white shadow-sm">
             <table className="w-full border-collapse">
                     <thead>
-                        <tr className="bg-gray-100 tex-center">
+                        <tr className="bg-muted text-center">
                             <th className="px-6 py-4">Serial</th>
                             <th className="px-6 py-4 ">Sede</th>
                             <th className="px-6 py-4 ">Fecha de asignación</th>
@@ -28,7 +28,7 @@ export function DevicesTable({devices}: {devices: DeviceDTO[]}){
                     </thead>
                     <tbody>
                         {filtered.map((device)=>(
-                            <tr key={device.id} className="text-center hover:bg-slate-200 transition-colors">
+                            <tr key={device.id} className="text-center hover:bg-accent transition-colors">
                                 <td className="p-3">{device.serial}</td>
                                 <td className="p-3">{device.sedeNombre ?? "N/A"}</td>
                                 <td className="p-3">{formatDate(device.fechaAsignacion)}</td>

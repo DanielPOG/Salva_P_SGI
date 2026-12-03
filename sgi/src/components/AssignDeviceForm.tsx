@@ -25,8 +25,8 @@ export function AssignDeviceForm({locations, devicesUnassigned, onSuccess}: Assi
         <form action={formAction} className="flex flex-col gap-4">
             <div>
                 <label className="block text-sm font-medium mb-1">Sede</label>
-                <select name="location_id" required className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
-                    focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition">
+                <select name="location_id" required className="w-full rounded-lg border border-input px-3 py-2.5 text-sm
+                    focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
                     <option value="">Selecciona una sede...</option>
                     {locations.map((l)=>(
                         <option key={l.id} value={l.id}>
@@ -37,8 +37,8 @@ export function AssignDeviceForm({locations, devicesUnassigned, onSuccess}: Assi
             </div>
             <div>
                 <label className="block text-sm font-medium mb-1">Dispositivo</label>
-                <select name="serial" required className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
-                    focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition">
+                <select name="serial" required className="w-full rounded-lg border border-input px-3 py-2.5 text-sm
+                    focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
                     <option value="">Selecciona un dispositivo...</option>
                     {devicesUnassigned.map((d)=>(
                         <option key={d.id} value={d.serial}>
@@ -47,7 +47,7 @@ export function AssignDeviceForm({locations, devicesUnassigned, onSuccess}: Assi
                     ))}
                 </select>
             </div>
-            <button type="submit" className="bg-sky-300 text-black px-4 py-2 rounded hover:bg-sky-400 transition">
+            <button type="submit" className="bg-primary text-primary-foreground px-4 py-2 rounded hover:bg-primary/90 transition">
                 {pending ? "Guardando..." : "Guardar"}
             </button>
         </form>

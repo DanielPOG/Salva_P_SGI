@@ -5,7 +5,7 @@ export function SearchInput({search, setSearch, placeholder}: {search: string, s
         placeholder={placeholder}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="mb-4 w-full border border-gray-500 rounded-lg px-3 py-2"
+        className="mb-4 w-full border border-input rounded-lg px-3 py-2"
       />
     )
 }

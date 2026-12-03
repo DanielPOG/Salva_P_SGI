@@ -1,4 +1,5 @@
 import { Card } from "@/components/Card";
+import { PageHeader } from "@/components/PageHeader";
 import { ChartBar } from "@/components/ChartBar";
 import { ChartPieDonutText } from "@/components/ChartPie";
 import { createClient } from "@/lib/supabase/server"
@@ -29,15 +30,17 @@ export default async function Home(){
     }
     return(
         <main className="max-w-7xl mx-auto p-8">
-            <h1 className="text-3xl font-bold mb-4">Dashboard</h1>
-            <h2 className="text-xs font-light opacity-75">Resumen del inventario, sedes y mantenimiento de dispositivos médicos.</h2>
-            <article className="mt-6">
-                <section className="grid grid-cols-1 mb-2 md:grid-cols-2 mb-3 xl:grid-cols-2 gap-6 mb-5">
+            <PageHeader
+                title="Dashboard"
+                subtitle="Resumen del inventario, sedes y mantenimiento de dispositivos médicos."
+            />
+            <article>
+                <section className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                     <Card number={countDevice?.toString() || "0"} sedes={countDeviceAssigned?.toString() || "0"} icon={<MonitorSmartphone />} subtitle="Dispositivos Asignados">
-                        <p className="text-[0.800rem] font-light opacity-75">Dispositivos Totales</p>
+                        <p>Dispositivos Totales</p>
                     </Card>
                     <Card number={countCompany?.toString() || "0"} sedes={countLocation?.toString() || "0"} icon={<Building />} subtitle="Sedes Activas">
-                        <p className="text-[0.800rem] font-light opacity-75">Compañías</p>
+                        <p>Compañías</p>
                     </Card>
                 </section>
                 <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">

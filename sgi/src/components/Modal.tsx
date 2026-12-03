@@ -32,12 +32,12 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
       {isOpen && (
         <div className="p-6 animate-in fade-in zoom-in-95 duration-200">
           <div className="flex items-center justify-between mb-4 border-b pb-2">
-            <h2 id={titleId} className="text-xl font-bold text-gray-800">{title}</h2>
+            <h2 id={titleId} className="text-xl font-bold text-foreground">{title}</h2>
             <button
               type="button"
               onClick={onClose}
               aria-label="Cerrar"
-              className="text-gray-500 hover:text-gray-700 text-2xl font-semibold p-1"
+              className="text-muted-foreground hover:text-foreground text-2xl font-semibold p-1"
             >
               &times;
             </button>

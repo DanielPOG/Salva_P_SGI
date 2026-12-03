@@ -41,8 +41,8 @@ export function NewCompanyForm({ onSuccess, mode, initialData }: NewCompanyFormP
         {/* Campo Nombre */}
         <div>
           <label className="block text-sm font-medium mb-1">Nombre</label>
-          <input defaultValue={initialData?.nombre} name="nombre" type="text" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
-              focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
+          <input defaultValue={initialData?.nombre} name="nombre" type="text" className="w-full rounded-lg border border-input px-3 py-2.5 text-sm
+              focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
           
           <FieldError state={state} field="nombre" />
         </div>
@@ -52,15 +52,15 @@ export function NewCompanyForm({ onSuccess, mode, initialData }: NewCompanyFormP
           <label className="block text-sm font-medium mb-1">NIT</label>
           {isEditMode ? (
             <>
-              <div className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-700">
+              <div className="w-full rounded-lg border border-input bg-muted px-3 py-2.5 text-sm text-foreground">
                 {initialData?.NIT}
               </div>
               <input type="hidden" name="NIT" value={initialData?.NIT} />
             </>
           ) : (
             <>
-              <input defaultValue={initialData?.NIT} name="NIT" type="number" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
-                  focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
+              <input defaultValue={initialData?.NIT} name="NIT" type="number" className="w-full rounded-lg border border-input px-3 py-2.5 text-sm
+                  focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
               
                 {mode === 'create' && state.errors?.properties?.NIT?.errors?.[0] && (
                   <FieldError state={state} field="NIT" />
@@ -74,7 +74,7 @@ export function NewCompanyForm({ onSuccess, mode, initialData }: NewCompanyFormP
         <button
           type="submit"
           disabled={pending}
-          className="bg-sky-300 text-black px-4 py-2 rounded hover:bg-sky-400 transition"
+          className="bg-primary text-primary-foreground px-4 py-2 rounded hover:bg-primary/90 transition"
         >
           {pending ? 'Guardando...' : isEditMode ? 'Actualizar Compañía' : 'Crear Compañía'}
         </button>

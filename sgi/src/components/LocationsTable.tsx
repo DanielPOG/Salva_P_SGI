@@ -26,10 +26,10 @@ export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
             confirmButtonText: 'Sí, eliminar',
             cancelButtonText: 'Cancelar',
             customClass: {
-                popup: 'bg-white rounded-2xl p-6 shadow-xl border border-gray-100',
-                title: 'text-xl font-bold text-gray-800',
-                confirmButton: 'bg-red-500 hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition duration-200',
-                cancelButton: 'bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg mr-3'
+                popup: 'bg-white rounded-2xl p-6 shadow-xl border border-border',
+                title: 'text-xl font-bold text-foreground',
+                confirmButton: 'bg-destructive hover:bg-destructive/90 text-white font-medium py-2 px-4 rounded-lg transition duration-200',
+                cancelButton: 'bg-muted hover:bg-accent text-foreground font-medium py-2 px-4 rounded-lg mr-3'
             },
             buttonsStyling: false
         })
@@ -42,7 +42,7 @@ export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
                       title: '¡Eliminado!',
                       text: 'La sede ha sido eliminada correctamente.',
                       icon: 'success',
-                      customClass: { confirmButton: 'bg-green-500 text-white py-2 px-4 rounded-lg' },
+                      customClass: { confirmButton: 'bg-success text-white py-2 px-4 rounded-lg' },
                       buttonsStyling: false
                     })
         }catch(error){
@@ -51,16 +51,16 @@ export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
         }
     }
     return (
-    <div className="rounded-xl border border-gray-400 bg-white shadow-sm p-6">
+    <div className="rounded-xl border border-border bg-white shadow-sm p-6">
       <SearchInput
         search={search}
         setSearch={setSearch}
         placeholder="Buscar por nombre de sede..."
       />
-      <div className="overflow-x-auto rounded-xl border border-gray-400 bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-xl border border-border bg-white shadow-sm">
         <table className="w-full border-collapse">
           <thead>
-            <tr className="bg-gray-100">
+            <tr className="bg-muted">
               <th className="px-6 py-4 text-left">Sede</th>
               <th className="px-6 py-4 text-left">Compañía</th>
               <th className="px-6 py-4 text-left">Ciudad</th>
@@ -70,18 +70,16 @@ export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
           </thead>
           <tbody>
             {filtered.map((loc) => (
-              <tr key={loc.id} className=" hover:bg-slate-200 transition-colors">
+              <tr key={loc.id} className=" hover:bg-accent transition-colors">
                 <td className="p-3">{loc.nombreSede}</td>
                 <td className="p-3">{loc.company?.nombre ?? 'Sin compañía'}</td>
                 <td className="p-3">{loc.ciudad}</td>
                 <td className="p-3">
-                  {loc.estado ? 
-                    <StatusBadge active={loc.estado} />
-                  : <StatusBadge active={loc.estado} />}
-                  </td>
+                  <StatusBadge active={loc.estado} />
+                </td>
                 <td className="p-3">
                   <form onSubmit={(e) => handleDelete(e, loc.id)}>
-                    <button type="submit" className="text-red-500 hover:underline">
+                    <button type="submit" className="text-destructive hover:underline">
                       Eliminar
                     </button>
                   </form>
@@ -92,7 +90,7 @@ export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
         </table>
       </div>
       {filtered.length === 0 && (
-        <p className="text-center text-gray-500 mt-4">No se encontraron sedes.</p>
+        <p className="text-center text-muted-foreground mt-4">No se encontraron sedes.</p>
       )}
     </div>
     )

@@ -6,7 +6,7 @@ export default function SideNav(){
     return(
         <div className="flex h-full flex-col px-3 py-4 md:px-2">
             <Link 
-                className="mb-2 flex h-20 items-center justify-center rounded-md bg-sky-300  md:h-40 "
+                className="mb-4 flex h-20 items-center justify-center rounded-xl border border-border bg-white md:h-32"
                 href="/">
                 <div className="md:w-full"> 
                     <Image 

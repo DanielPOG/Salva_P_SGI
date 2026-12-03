@@ -29,8 +29,8 @@ export function NewDeviceForm({locations, onSuccess}: NewDeviceFormProps){
         <form action={formAction} className="flex flex-col gap-4">
             <div>
                 <label className="block text-sm font-medium mb-1 ">Sede (opcional)</label>
-                <select name="location_id" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
-              focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition">
+                <select name="location_id" className="w-full rounded-lg border border-input px-3 py-2.5 text-sm
+              focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
                     <option value="">Selecciona una sede...</option>
                     {locations.map((l)=>(
                         <option key={l.id} value={l.id}>
@@ -41,22 +41,22 @@ export function NewDeviceForm({locations, onSuccess}: NewDeviceFormProps){
                 <FieldError state={state} field="location_id" />
             </div>
             <label className="block text-sm font-medium mb-1 ">Serial del dispositivo</label>
-            <input type="text" name="serial" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
-              focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
+            <input type="text" name="serial" className="w-full rounded-lg border border-input px-3 py-2.5 text-sm
+              focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
             <FieldError state={state} field="serial" />
             <div>
                 <label className="block text-sm font-medium mb-1 ">Fecha de asignación (solo si eliges la sede)</label>
-                <input type="date" name="fecha_asignacion" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
-                focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
+                <input type="date" name="fecha_asignacion" className="w-full rounded-lg border border-input px-3 py-2.5 text-sm
+                focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
                 <FieldError state={state} field="fecha_asignacion" />
             </div>
             <div>
                 <label className="block text-sm font-medium mb-1 ">Descripción</label>
-                <input type="text" name="descripcion" className="w-full rounded-lg border border-slate-400 px-3 py-2.5 text-sm
-              focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" />
+                <input type="text" name="descripcion" className="w-full rounded-lg border border-input px-3 py-2.5 text-sm
+              focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
             </div>
             <FieldError state={state} field="descripcion" />
-            <button type="submit" className="bg-sky-300 text-black px-4 py-2 rounded hover:bg-sky-400 transition">
+            <button type="submit" className="bg-primary text-primary-foreground px-4 py-2 rounded hover:bg-primary/90 transition">
                 {pending ? "Guardando..." : "Guardar"}
             </button>
         </form>

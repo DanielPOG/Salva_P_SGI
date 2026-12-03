@@ -38,7 +38,7 @@ export function LoginForm({next}: { next:string }) {
       </div>
 
       {state && !state.success && (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="text-sm text-destructive" role="alert">
           {state.error}
         </p>
       )}
@@ -46,7 +46,7 @@ export function LoginForm({next}: { next:string }) {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full rounded bg-slate-900 py-2 text-white disabled:opacity-50"
+        className="w-full rounded bg-primary py-2 text-white disabled:opacity-50"
       >
         {isPending ? 'Ingresando...' : 'Ingresar'}
       </button>

@@ -27,17 +27,17 @@ export function CompaniesTable({companies}: {companies: CompanyDTO[]}){
     }
     
     return (
-        <div className="rounded-xl border border-gray-400 bg-white shadow-sm p-6">
+        <div className="rounded-xl border border-border bg-white shadow-sm p-6">
           <SearchInput
             search={search}
             setSearch={setSearch}
             placeholder="Buscar por nombre de compañía..."
           />
-          <div className="overflow-x-auto overflow-y-scroll max-h-96 rounded-xl border border-gray-400 bg-white shadow-sm">
+          <div className="overflow-x-auto overflow-y-scroll max-h-96 rounded-xl border border-border bg-white shadow-sm">
           
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-gray-100">
+                <tr className="bg-muted">
                   <th className="px-6 py-4 text-left">nombre</th>
                   <th className="px-6 py-4 text-left">NIT</th>
                   <th className="px-6 py-4 text-left">Sede</th>
@@ -48,7 +48,7 @@ export function CompaniesTable({companies}: {companies: CompanyDTO[]}){
               </thead>
               <tbody>
               {filtered.map((company) => (
-                <tr key={company.id} className="hover:bg-slate-200 transition-colors">
+                <tr key={company.id} className="hover:bg-accent transition-colors">
                   <td className="p-3">{company.nombre}</td>
                   <td className="p-3">{company.NIT}</td>
                   <td className="p-3">
@@ -66,7 +66,7 @@ export function CompaniesTable({companies}: {companies: CompanyDTO[]}){
                         setSelectedCompany(company)
                         setIsOpen(true)
                       }}
-                      className="bg-sky-500 text-white px-4 py-2 rounded-md hover:bg-sky-600"
+                      className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90"
                     >
                       Editar
                     </button>
@@ -89,7 +89,7 @@ export function CompaniesTable({companies}: {companies: CompanyDTO[]}){
             )}
 
             {filtered.length === 0 && (
-              <p className="text-center text-gray-500 mt-4">No se encontraron compañías.</p>
+              <p className="text-center text-muted-foreground mt-4">No se encontraron compañías.</p>
             )}
           </div>
         </div>

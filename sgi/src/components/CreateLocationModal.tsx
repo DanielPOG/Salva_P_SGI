@@ -13,7 +13,7 @@ export function CreateLocationModal({companies}: {companies: Pick<Company, 'id' 
         <>
             <button
             onClick={open}
-            className="bg-sky-300 text-black px-4 py-2 rounded hover:bg-sky-400 transition mb-6"
+            className="bg-primary text-primary-foreground px-4 py-2 rounded hover:bg-primary/90 transition"
             >
             + Agregar Sede
             </button>
