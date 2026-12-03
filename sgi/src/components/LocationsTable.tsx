@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { SearchInput } from "./table/SearchInput"
 import { LocationDTO } from "@/lib/dto/location"
 import { useDebouncedValue } from "@/hooks/useDebouncedValue"
+import { StatusBadge } from "./StatusBadge"
 
 export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
     const [search, setSearch] = useState("")
@@ -75,12 +76,8 @@ export  function LocationsTable({locations}: {locations: LocationDTO[]} ) {
                 <td className="p-3">{loc.ciudad}</td>
                 <td className="p-3">
                   {loc.estado ? 
-                    <span className="rounded-full bg-green-100 text-green-700 px-3 py-1 text-sm">
-                    Activo
-                    </span>
-                  : <span className="rounded-full bg-red-100 text-red-700 px-3 py-1 text-sm">
-                    Inactivo
-                    </span>}
+                    <StatusBadge active={loc.estado} />
+                  : <StatusBadge active={loc.estado} />}
                   </td>
                 <td className="p-3">
                   <form onSubmit={(e) => handleDelete(e, loc.id)}>
